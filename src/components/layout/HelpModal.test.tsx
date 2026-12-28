@@ -64,8 +64,9 @@ describe("HelpModal", () => {
     const conveniTrigger = await screen.findByText("コンビニで印刷する");
     conveniTrigger.click();
     expect(
-      await screen.findByText("おすすめは光沢紙 → ファミマかローソン"),
+      await screen.findByText("おすすめはファミマ・ローソン！光沢紙を選んで印刷してください。"),
     ).toBeDefined();
+    expect(screen.getByText(/A4のPDFは普通紙のみ/)).toBeDefined();
     expect(screen.getByText(/どちらも同じマルチコピー機です/)).toBeDefined();
     expect(screen.getByText(/約1,440円/)).toBeDefined();
   });

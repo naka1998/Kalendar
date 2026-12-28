@@ -222,8 +222,8 @@ test("keeps every week the same height when displaying holiday names", async ({ 
   await expectUniformCells(gridOn(page));
 
   const downloading = page.waitForEvent("download");
-  await page.getByRole("button", { name: "出力", exact: true }).click();
-  await page.getByText("単一HTMLファイル（画像埋め込み）", { exact: true }).click();
+  await page.getByRole("button", { name: "保存", exact: true }).click();
+  await page.getByText("途中保存（HTML）", { exact: true }).click();
   const chunks: Buffer[] = [];
   for await (const chunk of await (await downloading).createReadStream()) chunks.push(chunk);
 
@@ -272,8 +272,8 @@ test("restores edited layout settings after reload and when reimporting printed 
   await expect(image.locator("img").first()).toBeVisible();
 
   const downloading = page.waitForEvent("download");
-  await page.getByRole("button", { name: "出力", exact: true }).click();
-  await page.getByText("単一HTMLファイル（画像埋め込み）", { exact: true }).click();
+  await page.getByRole("button", { name: "保存", exact: true }).click();
+  await page.getByText("途中保存（HTML）", { exact: true }).click();
   const chunks: Buffer[] = [];
   for await (const chunk of await (await downloading).createReadStream()) chunks.push(chunk);
   const html = Buffer.concat(chunks);
@@ -366,8 +366,8 @@ test("aligns holiday dots below the date digits and shows holiday names in the d
   }
 
   const downloading = page.waitForEvent("download");
-  await page.getByRole("button", { name: "出力", exact: true }).click();
-  await page.getByText("単一HTMLファイル（画像埋め込み）", { exact: true }).click();
+  await page.getByRole("button", { name: "保存", exact: true }).click();
+  await page.getByText("途中保存（HTML）", { exact: true }).click();
   const chunks: Buffer[] = [];
   for await (const chunk of await (await downloading).createReadStream()) chunks.push(chunk);
   const print = await page.context().newPage();

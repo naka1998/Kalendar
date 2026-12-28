@@ -40,6 +40,8 @@ test.describe("Calendar Generation", () => {
   });
 
   test("export button is visible in header", async ({ page }) => {
-    await expect(page.getByRole("banner").getByRole("button", { name: "出力" })).toBeVisible();
+    await expect(
+      page.getByRole("banner").getByRole("button", { name: "保存", exact: true }),
+    ).toBeVisible();
   });
 });

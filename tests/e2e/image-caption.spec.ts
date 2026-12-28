@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import JSZip from "jszip";
 import { test, mobileTest, expect } from "./fixtures/global-setup";
 
 test("lays out a photo caption and round-trips it through all output paths", async ({
@@ -87,10 +86,10 @@ test("lays out a photo caption and round-trips it through all output paths", asy
   expect((narrowCaption.y - narrowPhoto.y - narrowPhoto.height) / previewScale).toBeCloseTo(8, 0);
   expect(narrowCaption.x).toBeGreaterThanOrEqual(narrowMonth.x + narrowMonth.width);
 
-  const output = page.getByRole("button", { name: "出力", exact: true });
+  const output = page.getByRole("button", { name: "保存", exact: true });
   await output.click();
   const printed = page.waitForEvent("popup");
-  await page.getByRole("button", { name: /^PDF/ }).click();
+  await page.getByRole("button", { name: "印刷用（PDF）" }).click();
   const printPage = await printed;
   await printPage.emulateMedia({ media: "print" });
   const printedCaption = printPage.locator(".calendar-image-caption");
@@ -120,21 +119,13 @@ test("lays out a photo caption and round-trips it through all output paths", asy
 
   await output.click();
   const htmlDownload = page.waitForEvent("download");
-  await page.getByRole("button", { name: /^HTML/ }).click();
+  await page.getByRole("button", { name: "途中保存（HTML）" }).click();
   const htmlPath = (await (await htmlDownload).path())!;
   const html = await readFile(htmlPath, "utf8");
   expect(html).toContain("写真 &lt;1&gt; &amp; 春");
-
-  await output.click();
-  const zipDownload = page.waitForEvent("download");
-  await page.getByRole("button", { name: /^ZIP/ }).click();
-  const zipPath = (await (await zipDownload).path())!;
-  const zip = await JSZip.loadAsync(await readFile(zipPath));
-  const zippedHtml = await zip.file("index.html")!.async("string");
-  expect(zippedHtml).toContain("写真 &lt;1&gt; &amp; 春");
-  expect(zippedHtml).toContain(body);
-  expect(zippedHtml).toContain('class="calendar-image-caption-title" style="font-size:20px"');
-  expect(zippedHtml).toContain('class="calendar-image-caption-body" style="font-size:13px"');
+  expect(html).toContain(body);
+  expect(html).toContain('class="calendar-image-caption-title" style="font-size:20px"');
+  expect(html).toContain('class="calendar-image-caption-body" style="font-size:13px"');
 
   await image.hover();
   await image.getByRole("button", { name: "キャプション", exact: true }).click();

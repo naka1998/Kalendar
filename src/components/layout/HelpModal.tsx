@@ -28,7 +28,7 @@ export function HelpModal() {
         <div className="min-h-0 flex-1 overflow-y-auto text-sm text-on-surface">
           <p className="mb-3 text-on-surface-variant">
             設定 → プレビュー確認 → PDF出力 → 印刷が基本の流れです。
-            まずはPDFで保存し、それを印刷してお使いください。
+            PDFで保存したファイルをファミマ・ローソンのコピー機で光沢紙に印刷するのがおすすめです。
           </p>
 
           <Accordion>
@@ -108,39 +108,22 @@ export function HelpModal() {
               <AccordionTrigger>コンビニで印刷する</AccordionTrigger>
               <AccordionContent>
                 <div className="space-y-3">
+                  <section className="rounded-lg bg-surface-container-high p-3">
+                    <p className="font-semibold text-on-surface">
+                      おすすめはファミマ・ローソン！光沢紙を選んで印刷してください。
+                    </p>
+                    <p className="mt-1 text-on-surface-variant">
+                      セブン‐イレブンのネットプリントでは、A4のPDFは普通紙のみです。写真に光沢が出ないため、仕上がりが安っぽく見えることがあります。
+                    </p>
+                    <p className="mt-1 text-on-surface-variant">
+                      ファミマ・ローソンはどちらも同じマルチコピー機です。 光沢紙カラー（A4
+                      120円/枚）なら、12ヶ月分で約1,440円が目安です。
+                    </p>
+                  </section>
                   <p className="text-on-surface-variant">
                     この案内は、このアプリで保存したPDFを各コンビニの「ネットワークプリント」で印刷する手順です。
                     まずPDFを保存してから、各社のサービスに登録して印刷します。
                   </p>
-                  <section className="space-y-2 border-l-2 border-on-surface-variant/20 pl-3">
-                    <h4 className="font-semibold text-on-surface">セブン‐イレブン</h4>
-                    <div className="space-y-2 text-on-surface-variant">
-                      <p>
-                        「かんたんnetprint」または「netprint」にPDFを登録します。
-                        すぐ印刷するなら「かんたんnetprint」（登録不要・有効期限
-                        翌日）、後で印刷するなら「netprint」（要登録・有効期限30日）が便利です。
-                      </p>
-                      <p>
-                        店頭ではマルチコピー機で「プリント」→「ネットプリント」を選び、予約番号の入力またはQRコードの読み取りで印刷します。
-                      </p>
-                      <p className="font-semibold text-on-surface">
-                        A4料金目安（普通紙）: 白黒 20円 / カラー 60円
-                      </p>
-                      <p className="text-xs">
-                        ※ 光沢紙はネットプリントでは選択できません（普通紙のみ）
-                      </p>
-                      <p>
-                        <a
-                          href="https://www.printing.ne.jp/support/lite/pricelist_lite.html"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          サービス公式（料金・使い方）
-                        </a>
-                      </p>
-                    </div>
-                  </section>
-
                   <section className="space-y-2 border-l-2 border-on-surface-variant/20 pl-3">
                     <h4 className="font-semibold text-on-surface">ローソン</h4>
                     <div className="space-y-2 text-on-surface-variant">
@@ -190,15 +173,33 @@ export function HelpModal() {
                     </div>
                   </section>
 
-                  <section className="rounded-lg bg-surface-container-high p-3">
-                    <p className="font-semibold text-on-surface">
-                      おすすめは光沢紙 → ファミマかローソン
-                    </p>
-                    <p className="mt-1 text-on-surface-variant">
-                      どちらも同じマルチコピー機です。写真入りのカレンダーはカラー印刷できれいに仕上がります。
-                      ローソン・ファミマの光沢紙カラー（A4
-                      120円/枚）なら、12ヶ月分で約1,440円が目安です。
-                    </p>
+                  <section className="space-y-2 border-l-2 border-on-surface-variant/20 pl-3">
+                    <h4 className="font-semibold text-on-surface">セブン‐イレブン</h4>
+                    <div className="space-y-2 text-on-surface-variant">
+                      <p>
+                        「かんたんnetprint」または「netprint」にPDFを登録します。
+                        すぐ印刷するなら「かんたんnetprint」（登録不要・有効期限
+                        翌日）、後で印刷するなら「netprint」（要登録・有効期限30日）が便利です。
+                      </p>
+                      <p>
+                        店頭ではマルチコピー機で「プリント」→「ネットプリント」を選び、予約番号の入力またはQRコードの読み取りで印刷します。
+                      </p>
+                      <p className="font-semibold text-on-surface">
+                        A4料金目安（普通紙）: 白黒 20円 / カラー 60円
+                      </p>
+                      <p className="text-xs">
+                        ※ 光沢紙はネットプリントでは選択できません（普通紙のみ）
+                      </p>
+                      <p>
+                        <a
+                          href="https://www.printing.ne.jp/support/lite/pricelist_lite.html"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          サービス公式（料金・使い方）
+                        </a>
+                      </p>
+                    </div>
                   </section>
 
                   <div className="space-y-1">
