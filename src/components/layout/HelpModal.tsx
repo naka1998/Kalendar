@@ -39,23 +39,14 @@ export function HelpModal() {
                   <div>
                     <dt className="font-semibold text-on-surface">PDF</dt>
                     <dd>
-                      印刷して使うための基本の出力形式です。
+                      「保存」から「印刷用（PDF）」を選びます。
                       ブラウザの印刷ダイアログからPDFに保存できます。
                     </dd>
                   </div>
                   <div>
                     <dt className="font-semibold text-on-surface">HTML</dt>
                     <dd>
-                      設定や画像を含んだ再利用用の保存形式です。
-                      あとで開き直して再編集したいときや、今年のデザインを来年もベースとして使いたいときに向いています。
-                      気に入ったカレンダーをHTML出力しておけば、セーブポイントとしても使えます。
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold text-on-surface">ZIP</dt>
-                    <dd>
-                      配布・保管向けの出力形式です。
-                      アプリに直接読み込むことはできません。読み込み可能なのはHTMLファイルです。
+                      「保存」から「途中保存（HTML）」を選ぶと、設定と画像をまとめて保存できます。あとでHTMLファイルを読み込むと編集を再開できます。
                     </dd>
                   </div>
                 </dl>
@@ -201,10 +192,10 @@ export function HelpModal() {
 
                   <section className="rounded-lg bg-surface-container-high p-3">
                     <p className="font-semibold text-on-surface">
-                      写真入りカレンダーなら光沢紙・カラー印刷がおすすめ
+                      おすすめは光沢紙 → ファミマかローソン
                     </p>
                     <p className="mt-1 text-on-surface-variant">
-                      写真を入れたカレンダーは、光沢紙にカラー印刷するときれいに仕上がります。
+                      どちらも同じマルチコピー機です。写真入りのカレンダーはカラー印刷できれいに仕上がります。
                       ローソン・ファミマの光沢紙カラー（A4
                       120円/枚）なら、12ヶ月分で約1,440円が目安です。
                     </p>

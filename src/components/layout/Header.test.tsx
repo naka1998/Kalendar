@@ -15,7 +15,7 @@ describe("Header", () => {
 
   it("renders download button", () => {
     render(<Header />);
-    expect(screen.getByText("出力")).toBeDefined();
+    expect(screen.getByText("保存")).toBeDefined();
   });
 
   it("does not render temp save button (replaced by auto-save)", () => {

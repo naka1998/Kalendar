@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState, useEffect } from "react";
 import { useCalendarStore } from "@/stores/calendarStore";
 import { generateSingleHtml } from "@/lib/htmlGenerator";
-import { generateZip } from "@/lib/zipGenerator";
 import { exportSettings } from "@/lib/settingsExport";
 import { generateMonthRange } from "@/lib/dateUtils";
 import { buildPageData } from "@/lib/buildPageData";
@@ -72,15 +71,13 @@ function openPrintWindow(html: string) {
   };
 }
 
-const MODES: { value: DownloadMode; label: string; description: string }[] = [
-  { value: "pdf", label: "PDF", description: "印刷ダイアログからPDF保存" },
-  { value: "single-html", label: "HTML", description: "単一HTMLファイル（画像埋め込み）" },
-  { value: "zip", label: "ZIP", description: "HTML + 画像ファイル" },
+const MODES: { value: DownloadMode; label: string }[] = [
+  { value: "pdf", label: "印刷用（PDF）" },
+  { value: "single-html", label: "途中保存（HTML）" },
 ];
 
 export function DownloadButton() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [downloading, setDownloading] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Close menu on outside click
@@ -95,27 +92,18 @@ export function DownloadButton() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, [menuOpen]);
 
-  const handleExport = useCallback(async (mode: DownloadMode) => {
+  const handleExport = useCallback((mode: DownloadMode) => {
     setMenuOpen(false);
-    setDownloading(true);
-    try {
-      const store = useCalendarStore.getState();
-      const input = buildInput(store);
-      const settingsJson = exportSettings(store);
+    const store = useCalendarStore.getState();
+    const input = buildInput(store);
 
-      if (mode === "pdf") {
-        const html = generateSingleHtml(input);
-        openPrintWindow(html);
-      } else if (mode === "single-html") {
-        const html = generateSingleHtml(input, settingsJson);
-        const blob = new Blob([html], { type: "text/html" });
-        downloadBlob(blob, "calendar.html");
-      } else {
-        const blob = await generateZip(input);
-        downloadBlob(blob, "calendar.zip");
-      }
-    } finally {
-      setDownloading(false);
+    if (mode === "pdf") {
+      const html = generateSingleHtml(input);
+      openPrintWindow(html);
+    } else {
+      const html = generateSingleHtml(input, exportSettings(store));
+      const blob = new Blob([html], { type: "text/html" });
+      downloadBlob(blob, "calendar.html");
     }
   }, []);
 
@@ -123,23 +111,22 @@ export function DownloadButton() {
     <div ref={menuRef} className="relative">
       <button
         onClick={() => setMenuOpen(!menuOpen)}
-        disabled={downloading}
-        className="rounded-lg bg-[#005bc4] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#004ba3] disabled:opacity-50"
+        aria-expanded={menuOpen}
+        className="rounded-lg bg-[#005bc4] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#004ba3]"
       >
-        {downloading ? "出力中..." : "出力"}
+        保存
       </button>
 
       {/* Dropdown menu */}
       {menuOpen && (
-        <div className="glass-panel absolute right-0 top-full z-50 mt-2 w-64 rounded-xl p-1 shadow-lg">
+        <div className="glass-panel absolute right-0 top-full z-50 mt-2 w-52 rounded-xl p-1 shadow-lg">
           {MODES.map((m) => (
             <button
               key={m.value}
-              onClick={() => void handleExport(m.value)}
+              onClick={() => handleExport(m.value)}
               className="flex w-full flex-col items-start rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-surface-container-high"
             >
               <span className="text-sm font-medium text-on-surface">{m.label}</span>
-              <span className="text-xs text-on-surface-variant">{m.description}</span>
             </button>
           ))}
         </div>

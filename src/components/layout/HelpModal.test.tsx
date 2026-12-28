@@ -64,8 +64,9 @@ describe("HelpModal", () => {
     const conveniTrigger = await screen.findByText("コンビニで印刷する");
     conveniTrigger.click();
     expect(
-      await screen.findByText("写真入りカレンダーなら光沢紙・カラー印刷がおすすめ"),
+      await screen.findByText("おすすめは光沢紙 → ファミマかローソン"),
     ).toBeDefined();
+    expect(screen.getByText(/どちらも同じマルチコピー機です/)).toBeDefined();
     expect(screen.getByText(/約1,440円/)).toBeDefined();
   });
 });
