@@ -49,7 +49,7 @@ test.describe("Accessibility - Desktop", () => {
   });
 
   test("download dialog has no violations", async ({ page }) => {
-    await page.getByRole("banner").getByRole("button", { name: "出力" }).click();
+    await page.getByRole("banner").getByRole("button", { name: "保存", exact: true }).click();
     await page.waitForTimeout(300);
 
     const results = await scanPage(page);

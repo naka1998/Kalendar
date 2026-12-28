@@ -6,22 +6,13 @@ test.describe("Download Flow", () => {
   });
 
   test("export button opens dropdown menu", async ({ page }) => {
-    await page.getByRole("button", { name: "出力" }).click();
-    // Use role-based selectors to avoid strict mode violations
-    const dropdown = page.locator(".glass-panel");
-    await expect(dropdown).toBeVisible();
-    await expect(dropdown.locator("text=PDF").first()).toBeVisible();
-    await expect(dropdown.locator("text=ZIP").first()).toBeVisible();
-  });
-
-  test("dropdown shows export descriptions", async ({ page }) => {
-    await page.getByRole("button", { name: "出力" }).click();
-    await expect(page.getByText("印刷ダイアログからPDF保存")).toBeVisible();
-    await expect(page.getByText("単一HTMLファイル（画像埋め込み）")).toBeVisible();
+    await page.getByRole("button", { name: "保存", exact: true }).click();
+    const menu = page.locator(".glass-panel");
+    await expect(menu.getByRole("button")).toHaveText(["印刷用（PDF）", "途中保存（HTML）"]);
   });
 
   test("HTML export triggers download", async ({ page }) => {
-    await page.getByRole("button", { name: "出力" }).click();
+    await page.getByRole("button", { name: "保存", exact: true }).click();
 
     const downloadPromise = page.waitForEvent("download");
     // Click the button containing "HTML" label but not the sidebar "HTMLから読込"
@@ -30,17 +21,6 @@ test.describe("Download Flow", () => {
     const download = await downloadPromise;
 
     expect(download.suggestedFilename()).toBe("calendar.html");
-  });
-
-  test("ZIP export triggers download", async ({ page }) => {
-    await page.getByRole("button", { name: "出力" }).click();
-
-    const downloadPromise = page.waitForEvent("download");
-    const dropdown = page.locator(".glass-panel");
-    await dropdown.locator("text=ZIP").first().click();
-    const download = await downloadPromise;
-
-    expect(download.suggestedFilename()).toBe("calendar.zip");
   });
 
   test("auto-save indicator appears after setting change", async ({ page }) => {
